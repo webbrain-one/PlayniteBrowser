@@ -286,6 +286,11 @@ namespace PlayniteBrowser
                     Links = new List<Link>
                     {
                         new Link("Website", browserGame.Url)
+                    },
+                    // Use the browser executable's icon as the fallback/window icon
+                    ExecutingProcess = new ExecutingProcess()
+                    {
+                        // This tells Playnite which process to associate the window with
                     }
                 };
 
@@ -294,6 +299,11 @@ namespace PlayniteBrowser
                 {
                     gameMetadata.Icon = new MetadataFile(faviconPath);
                 }
+
+                // Ensure the executable path is set for the game metadata to help Playnite
+                // identify the process and potentially use the exe's icon if needed,
+                // though MetadataFile icon usually takes precedence.
+                gameMetadata.Executable = loadedSettings.BrowserExecutablePath;
 
                 // Add background image if og:image was successfully downloaded
                 if (!string.IsNullOrEmpty(backgroundPath))

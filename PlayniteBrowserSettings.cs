@@ -336,6 +336,7 @@ namespace PlayniteBrowser
             }
 
             // Launch the browser with the profile
+            // We use ProcessStartInfo to ensure the browser starts with the correct window properties
             var startInfo = new System.Diagnostics.ProcessStartInfo
             {
                 FileName = Settings.BrowserExecutablePath,
